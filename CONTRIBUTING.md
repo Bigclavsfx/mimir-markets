@@ -40,6 +40,14 @@ To run a single named test within a file, pass Node's test name pattern flag:
 node --import tsx --test --test-name-pattern="<pattern>" tests/node/<file>.test.ts
 ```
 
+## Docs diagram IDs
+
+Inline SVG IDs share the page's document scope. Give each docs diagram marker a
+distinct ID and update its `markerEnd` references together. Run
+`node --import tsx --test tests/node/docs-contents.test.ts` after editing docs
+diagrams; this checks every literal ID for duplicates and verifies marker
+references resolve within their own SVG.
+
 ## Running a single contract test
 
 Contract tests are Rust tests in the `mimir-market` crate. To run one test by name:
