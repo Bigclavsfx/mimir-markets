@@ -187,7 +187,7 @@ Before any computation or network requests, `settle(claim)` runs lightweight san
 - **Evidence Spending Budget:** If `PAY_EVIDENCE !== "0"`, the oracle calculates an evidence budget based on `EVIDENCE_POOL_BPS` (default `50` bps = 0.5% of total pot), bounded between `EVIDENCE_MIN_USDC` (default `0.001` USDC) and `EVIDENCE_MAX_USDC` (default `0.05` USDC).
 - **Host Routing:**
   - `coingecko.com`: Handled by `fetchCoinGeckoSnapshot` (`fetcher: "coingecko-api"`).
-  - General URLs: `tryDirectFetch` attempts direct HTTP GET (following max 5 redirects with manual hop validation).
+  - General URLs: `tryDirectFetch` attempts direct HTTP GET (following max 5 redirects with manual hop validation and one shared deadline across all hops).
   - HTTP 402 Payment Required: If a source requires payment and `paidFetch` is provided, `fetchViaHttp402` pays with a budgeted USDC transfer (`fetcher: "bot-paid"`).
   - Cloudflare / Scraped Fallback: If blocked by bot protection or if content is under 200 characters, falls back to Jina Reader (`https://r.jina.ai/URL`) (`fetcher: "jina"`).
 - **Response Size Cap:** every body read on the direct, x402-paid and Jina paths is streamed and capped at `MAX_RESPONSE_BYTES` (512 KiB, the same constant the research gateway uses). Real bytes are counted, so a missing or false `Content-Length` cannot bypass it. Past the cap the download is cancelled and `EvidenceFetchError` with `kind: "too_large"` is thrown; it is not retried through Jina. This is separate from `maxChars` (text kept for the LLM) and the 64 KiB evidence-commitment limit.
