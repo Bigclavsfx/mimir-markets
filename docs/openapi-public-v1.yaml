@@ -5388,6 +5388,7 @@ paths:
                       - workerAgesSec
                       - workerTraceIds
                       - agentBalancesUsdc
+                      - agentBalanceAgesSec
                     additionalProperties: false
                     properties:
                       indexLastSyncAgeSec:
@@ -5441,6 +5442,14 @@ paths:
                           type:
                             - number
                             - "null"
+                      agentBalanceAgesSec:
+                        type: object
+                        description: "Age in seconds of each cached agent USDC balance reading (30s cache TTL, 300s staleness bound before falling back to null), or null when no reading exists."
+                        additionalProperties:
+                          type:
+                            - integer
+                            - "null"
+                          minimum: 0
                   operationalStatusUrl:
                     type: string
                     const: "/api/health/status"
@@ -5475,6 +5484,9 @@ paths:
                       agentBalancesUsdc:
                         oracle: 125.5
                         market_creator: 84
+                      agentBalanceAgesSec:
+                        oracle: 12
+                        market_creator: 12
                       workerDetails:
                         oracle: null
                         market_creator: null
@@ -5550,6 +5562,7 @@ paths:
                       - workerAgesSec
                       - workerTraceIds
                       - agentBalancesUsdc
+                      - agentBalanceAgesSec
                     additionalProperties: false
                     properties:
                       indexLastSyncAgeSec:
@@ -5603,6 +5616,14 @@ paths:
                           type:
                             - number
                             - "null"
+                      agentBalanceAgesSec:
+                        type: object
+                        description: "Age in seconds of each cached agent USDC balance reading (30s cache TTL, 300s staleness bound before falling back to null), or null when no reading exists."
+                        additionalProperties:
+                          type:
+                            - integer
+                            - "null"
+                          minimum: 0
                   operationalStatusUrl:
                     type: string
                     const: "/api/health/status"
@@ -8362,6 +8383,7 @@ components:
         - workerAgesSec
         - workerTraceIds
         - agentBalancesUsdc
+        - agentBalanceAgesSec
       additionalProperties: false
       properties:
         indexLastSyncAgeSec:
@@ -8415,6 +8437,14 @@ components:
             type:
               - number
               - "null"
+        agentBalanceAgesSec:
+          type: object
+          description: "Age in seconds of each cached agent USDC balance reading (30s cache TTL, 300s staleness bound before falling back to null), or null when no reading exists."
+          additionalProperties:
+            type:
+              - integer
+              - "null"
+            minimum: 0
     HealthProbeResponse:
       type: object
       description: "Response payload for `GET /api/health` (`app/api/health/route.ts`)."
@@ -8479,6 +8509,7 @@ components:
             - workerAgesSec
             - workerTraceIds
             - agentBalancesUsdc
+            - agentBalanceAgesSec
           additionalProperties: false
           properties:
             indexLastSyncAgeSec:
@@ -8532,6 +8563,14 @@ components:
                 type:
                   - number
                   - "null"
+            agentBalanceAgesSec:
+              type: object
+              description: "Age in seconds of each cached agent USDC balance reading (30s cache TTL, 300s staleness bound before falling back to null), or null when no reading exists."
+              additionalProperties:
+                type:
+                  - integer
+                  - "null"
+                minimum: 0
         operationalStatusUrl:
           type: string
           const: "/api/health/status"

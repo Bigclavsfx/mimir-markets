@@ -845,6 +845,7 @@ export function buildPublicApiSchemas(): Record<string, Record<string, unknown>>
       "workerAgesSec",
       "workerTraceIds",
       "agentBalancesUsdc",
+      "agentBalanceAgesSec",
     ],
     additionalProperties: false,
     properties: {
@@ -870,6 +871,12 @@ export function buildPublicApiSchemas(): Record<string, Record<string, unknown>>
       agentBalancesUsdc: {
         type: "object",
         additionalProperties: { type: ["number", "null"] },
+      },
+      agentBalanceAgesSec: {
+        type: "object",
+        description:
+          "Age in seconds of each cached agent USDC balance reading (30s cache TTL, 300s staleness bound before falling back to null), or null when no reading exists.",
+        additionalProperties: { type: ["integer", "null"], minimum: 0 },
       },
     },
   };
@@ -1587,6 +1594,10 @@ export function buildPublicEndpointExamples(): PublicEndpointExample[] {
     agentBalancesUsdc: {
       oracle: 125.5,
       market_creator: 84.0,
+    },
+    agentBalanceAgesSec: {
+      oracle: 12,
+      market_creator: 12,
     },
   };
   const healthyReport = evaluateHealth(healthySnapshot, EXAMPLE_SIGNED_AT_MS);
