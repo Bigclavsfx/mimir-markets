@@ -7,7 +7,9 @@
  *   1. Reads the claim count + each open/active claim from the contract.
  *   2. Builds a per-cycle evidence cache so 10 personas share 1 HTTP
  *      fetch per resolution URL.
- *   3. For each (claim, persona) pair, runs the decision pipeline:
+ *   3. For each (claim, persona) pair, runs the cheap skip pre-check (private,
+ *      self-created, full, already challenged, insufficient bankroll) before
+ *      buying peer reads or running the decision pipeline:
  *        - Specialists skip out-of-category claims (no LLM call)
  *        - Rule-based personas evaluate from pool state (no LLM call)
  *        - LLM personas call Gemini with a persona-specific prompt prefix
@@ -77,7 +79,7 @@ import {
   philosopherPublicEnv,
   philosopherSecretEnv,
 } from "./philosophers";
-import { runPersonaForClaim } from "./shared/persona-runner";
+import { precheckPersonaBeforePeerReads, runPersonaForClaim } from "./shared/persona-runner";
 import {
   PersonaEvaluationTimeoutError,
   runWithPersonaDeadline,
@@ -300,7 +302,12 @@ async function poll(): Promise<CouncilCycleSummary> {
     for (const claim of claims) {
       evaluationsThisCycle += 1;
       try {
-        if (PEER_READS_ENABLED && PEER_READS_PER_PERSONA > 0) {
+        // Buy peer reads only for claims this persona can still stake on.
+        if (
+          PEER_READS_ENABLED &&
+          PEER_READS_PER_PERSONA > 0 &&
+          (await precheckPersonaBeforePeerReads(persona, claim)).eligible
+        ) {
           const allowanceUnits = peerReadBudget.allowanceUnits();
           if (allowanceUnits <= 0n) {
             if (!peerReadCapLogged) {
