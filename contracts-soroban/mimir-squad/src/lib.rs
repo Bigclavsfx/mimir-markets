@@ -27,6 +27,8 @@ mod test_decimals;
 #[cfg(test)]
 mod test_dust_isolation;
 #[cfg(test)]
+mod test_entry_ttl;
+#[cfg(test)]
 mod test_fee_rounding;
 #[cfg(test)]
 mod test_fee_recipient_rotation;
@@ -45,6 +47,8 @@ mod test_conservation_random;
 #[cfg(test)]
 mod test_oracle;
 #[cfg(test)]
+mod test_oracle_rotation;
+#[cfg(test)]
 mod test_migration_report;
 #[cfg(test)]
 mod test_preview_parity;
@@ -52,3 +56,9 @@ mod test_preview_parity;
 mod test_batch_read;
 #[cfg(test)]
 mod test_entitlements;
+#[cfg(test)]
+mod test_instance_ttl;
+#[cfg(test)]
+mod test_pause;
+#[cfg(test)]
+mod test_reconciliation_fixture;
